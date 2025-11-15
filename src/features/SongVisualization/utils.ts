@@ -62,9 +62,9 @@ export function getDefaultSongSettings(song?: Song): SongConfig {
   const songConfig: SongConfig = {
     left: false,
     right: true,
-    waiting: true,
-    noteLabels: 'alphabetical',
-    coloredNotes: true,
+    waiting: false,
+    noteLabels: 'none',
+    coloredNotes: 'off',
     skipMissedNotes: false,
     visualization: 'falling-notes',
     tracks: {},
