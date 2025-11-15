@@ -132,16 +132,29 @@ function CanvasRenderer({
         console.error('Failed to update metadata')
       } else {
         // Update the local metadata to reflect the change
-        if (song.handFingerMetadata) {
-          const noteMetadata = song.handFingerMetadata.notes.find(
-            (n) =>
-              n.midiNote === contextMenu.note.midiNote &&
-              Math.abs(n.time - contextMenu.note.time) < 0.05
-          )
-          if (noteMetadata) {
-            noteMetadata.hand = hand
-            noteMetadata.finger = finger
-          }
+        if (!song.handFingerMetadata) {
+          // Initialize metadata structure if it doesn't exist
+          song.handFingerMetadata = { notes: [] }
+        }
+
+        const noteMetadata = song.handFingerMetadata.notes.find(
+          (n) =>
+            n.midiNote === contextMenu.note.midiNote &&
+            Math.abs(n.time - contextMenu.note.time) < 0.05
+        )
+
+        if (noteMetadata) {
+          // Update existing note
+          noteMetadata.hand = hand
+          noteMetadata.finger = finger
+        } else {
+          // Add new note entry
+          song.handFingerMetadata.notes.push({
+            midiNote: contextMenu.note.midiNote,
+            time: contextMenu.note.time,
+            hand,
+            finger,
+          })
         }
       }
     } catch (error) {

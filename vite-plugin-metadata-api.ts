@@ -1,5 +1,5 @@
 import { Plugin } from 'vite'
-import { readFileSync, writeFileSync } from 'fs'
+import { readFileSync, writeFileSync, existsSync } from 'fs'
 import { join } from 'path'
 
 export function metadataApiPlugin(): Plugin {
@@ -27,27 +27,35 @@ export function metadataApiPlugin(): Plugin {
               `${songId.replace('.mid', '')}.metadata.json`
             )
 
-            // Read the existing metadata
-            const metadata = JSON.parse(readFileSync(metadataPath, 'utf-8'))
+            // Read the existing metadata or create new one
+            let metadata
+            if (existsSync(metadataPath)) {
+              metadata = JSON.parse(readFileSync(metadataPath, 'utf-8'))
+            } else {
+              // Create new metadata structure
+              metadata = { notes: [] }
+            }
 
             // Find and update the note
-            const note = metadata.notes.find(
+            let note = metadata.notes.find(
               (n: any) => n.midiNote === midiNote && Math.abs(n.time - time) < 0.05
             )
 
             if (note) {
+              // Update existing note
               note.hand = hand
               note.finger = finger
-
-              // Write back to file
-              writeFileSync(metadataPath, JSON.stringify(metadata, null, 2))
-
-              res.writeHead(200, { 'Content-Type': 'application/json' })
-              res.end(JSON.stringify({ success: true }))
             } else {
-              res.writeHead(404, { 'Content-Type': 'application/json' })
-              res.end(JSON.stringify({ error: 'Note not found' }))
+              // Create new note entry
+              note = { midiNote, time, hand, finger }
+              metadata.notes.push(note)
             }
+
+            // Write back to file
+            writeFileSync(metadataPath, JSON.stringify(metadata, null, 2))
+
+            res.writeHead(200, { 'Content-Type': 'application/json' })
+            res.end(JSON.stringify({ success: true }))
           } catch (error: any) {
             console.error('Error updating metadata:', error)
             res.writeHead(500, { 'Content-Type': 'application/json' })
