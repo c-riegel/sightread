@@ -199,7 +199,22 @@ function getNoteColor(state: State, note: SongNote): string {
     }
   }
 
-  const hand = state.hands[note.track]?.hand ?? 'both'
+  // Determine if this is a single-track MIDI (only one track) or multi-track
+  const numTracks = state.hands ? Object.keys(state.hands).length : 0
+  const isSingleTrack = numTracks === 1
+
+  let hand: 'left' | 'right' | 'both' | 'none' = state.hands[note.track]?.hand ?? 'both'
+
+  // For single-track MIDI with metadata: use metadata hand assignments
+  if (isSingleTrack && state.handFingerMetadata) {
+    const noteMetadata = findNoteMetadata(state.handFingerMetadata, note.time, note.midiNote)
+
+    if (noteMetadata && noteMetadata.hand !== ' ') {
+      const metadataHand = noteMetadata.hand.toUpperCase()
+      hand = metadataHand === 'L' ? 'left' : metadataHand === 'R' ? 'right' : hand
+    }
+  }
+
   const keyType = isBlack(note.midiNote) ? 'black' : 'white'
 
   let color
