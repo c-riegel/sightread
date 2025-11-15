@@ -27,6 +27,33 @@
     "license": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
+    "file": "music/songs/clair-de-lune-2.mid",
+    "title": "Clair de Lune 2 (no flare) - Claude Debussy",
+    "source": "builtin",
+    "id": "clair-de-lune-2.mid",
+    "duration": 300,
+    "url": "https://musescore.com/user/36583375/scores/6502523",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "music/songs/clair-de-lune-3.mid",
+    "title": "Clair de Lune 3 - Claude Debussy",
+    "source": "builtin",
+    "id": "clair-de-lune-3.mid",
+    "duration": 300,
+    "url": "https://musescore.com/user/36583375/scores/6502523",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "music/songs/clair-de-lune-4.mid",
+    "title": "Clair de Lune 4 - Claude Debussy",
+    "source": "builtin",
+    "id": "clair-de-lune-4.mid",
+    "duration": 300,
+    "url": "https://musescore.com/user/36583375/scores/6502523",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "file": "music/songs/fur-elise.mid",
     "title": "Fur Elise - Ludwig van Beethoven",
     "source": "builtin",
@@ -141,6 +168,15 @@
     "id": "the-entertainer.mid",
     "duration": 71,
     "url": "https://musescore.com/arw-music/scores/98457",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "file": "music/songs/toccata-and-fugue-in-d-minor.mid",
+    "title": "Toccata and Fugue in D Minor - Johann Sebastian Bach",
+    "source": "builtin",
+    "id": "toccata-and-fugue-in-d-minor.mid",
+    "duration": 180,
+    "url": "https://musescore.com/hmscomp/bach_toccata_and_fugue_in_d_minor_v2_0_2",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/"
   }
 ]
